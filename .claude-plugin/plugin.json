@@ -1,0 +1,20 @@
+{
+  "name": "adhd-humanizer",
+  "description": "ADHD-friendly output that never reads like AI slop. Merges i-have-adhd structure rules with humanizer's 43 anti-slop patterns into one always-on style.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Ikhtiar Alam"
+  },
+  "license": "MIT",
+  "keywords": [
+    "adhd",
+    "humanizer",
+    "ai-writing",
+    "productivity",
+    "claude-skill",
+    "developer-tools"
+  ],
+  "skills": [
+    "./skills/adhd-humanizer"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "adhd-humanizer",
+  "owner": {
+    "name": "Ikhtiar Alam"
+  },
+  "plugins": [
+    {
+      "name": "adhd-humanizer",
+      "source": "./",
+      "description": "ADHD-friendly output that never reads like AI slop. One always-on style, zero dependencies."
+    }
+  ]
+}
