@@ -88,9 +88,83 @@ Tools that don't auto-load skills: paste `SKILL.md` into your system prompt or r
 
 43 banned patterns across content, style, communication, filler, and 2026 emerging tells. High burstiness. High perplexity. Sound like a specific human. Full catalog in [SKILL.md](skills/adhd-humanizer/SKILL.md).
 
-## Handing it text to fix
+## Usage
 
-The style is always-on, but you can also point it at existing text: ask it to humanize, de-slop, audit, or score a block of text or a file. It scans all 43 patterns, rewrites in your chosen voice (`casual`, `professional`, `technical`, `warm`, `blunt`), and gives a 0-100 AI-tell score on request.
+There are two ways to use it. The first needs nothing from you.
+
+### 1. Always-on (automatic)
+
+Once the skill is installed, you don't invoke anything. It shapes every reply your agent gives, in every project. Ask a normal question and the answer comes back action-first, numbered where it needs to be, with no "Great question", no "delve", no em dashes, and no "Hope this helps" at the end.
+
+You'll notice the difference immediately:
+
+- Answers open with the thing to do, not a preamble.
+- Multi-step work arrives as a numbered list.
+- The assistant restates where you are ("Step 3 of 5 done") instead of assuming you remember.
+- Replies read like a person wrote them, not a chatbot.
+
+To confirm it loaded: ask your agent anything and watch the shape of the reply. If it leads with an action and skips the pleasantries, it's working. In Claude Code you can also run `/skills` (or check that `~/.claude/skills/adhd-humanizer/SKILL.md` exists).
+
+Nothing to turn on. Nothing to remember. That's the point.
+
+### 2. On request (point it at text)
+
+The same skill doubles as an on-demand editor. When you want it to work on a specific block of text or a file rather than shape its own reply, just say so in plain language. No special command syntax.
+
+**Humanize / rewrite** a draft:
+
+```
+humanize this: In today's rapidly evolving landscape, our platform leverages
+cutting-edge technology to deliver seamless, robust solutions.
+```
+
+**Score** how AI-flagged a draft reads (0-100, lower is more human):
+
+```
+score this draft for AI tells:
+<paste your text>
+```
+
+You get a number and a verdict: 0-20 pristine, 21-40 mostly human, 41-60 mixed, 61-80 AI-leaning, 81-100 pure AI smell.
+
+**Audit** without rewriting (see which of the 43 patterns fired and where):
+
+```
+audit this for AI patterns, don't rewrite it yet:
+<paste your text>
+```
+
+**De-slop a file** in place:
+
+```
+de-slop README.md
+```
+
+```
+clean the AI tells out of docs/intro.md and keep my voice
+```
+
+**Pick a voice** for the rewrite. Five profiles:
+
+| Voice | Sounds like | Good for |
+|-------|-------------|----------|
+| `casual` | Contractions, fragments, first person | Blog posts, social |
+| `professional` | Selective contractions, dry wit | Business comms, reports |
+| `technical` | Precise terms, code-like clarity | READMEs, API docs |
+| `warm` | "We" language, empathy | Tutorials, onboarding |
+| `blunt` | Shortest sentences, no hedging | Reviews, internal notes |
+
+```
+rewrite this in a blunt voice: <paste text>
+```
+
+```
+humanize this in a warm voice and give me the score too
+```
+
+### Turning it off for one reply
+
+Because it's always-on, tell the agent directly when you want a different shape for a single answer, for example: "give me the long-form explanation, don't compress this one." The skill already yields on explicit "explain" or "walk me through" requests, so long-form still works when you ask for it.
 
 ## Tune it
 
